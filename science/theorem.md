@@ -85,7 +85,7 @@ Thus a single operator captures all three components of this error space.
 Suppose $`C^\dagger M C=\lambda I_k`$. If $`\lambda>0`$, then $`AC/\sqrt{\lambda}`$ is a multiplicity-space isometry. The two parts of the recovery are as follows.
 
 1. On the original singlet code, apply $`C^\dagger`$ and store an orthogonal singlet-success flag.
-2. On $`\operatorname{ran}(AC)\otimes\mathcal V_1`$, invert the multiplicity isometry and transfer the entire spin-one representation to a discarded syndrome register.
+2. On $`\mathrm{ran}(AC)\otimes\mathcal V_1`$, invert the multiplicity isometry and transfer the entire spin-one representation to a discarded syndrome register.
 
 The two corrected subspaces are orthogonal. Their complement may be sent to a fixed logical state with a separate flag, giving a trace-preserving recovery. This channel is unchanged by collective rotations on its input because those rotations act only on the discarded representation factors. If $`\lambda=0`$, all three first-order errors vanish on the code and no spin-one part is needed.
 
@@ -117,7 +117,7 @@ Using the spin reduction and spherical symmetry, write the susceptibility as
 M=\frac13 P_0\left(\sum_aG_a^2\right)P_0
 =\frac14\left(\sum_i x_i^2\right)I+\frac23 P_0H_n(x)P_0,
 \qquad
-H_k(x)=\sum_{1\le i<j\le k}x_i x_j\,\mathbf S_i\cdot\mathbf S_j.
+H_k(x)=\sum_{1\le i\lt j\le k}x_i x_j\,\mathbf S_i\cdot\mathbf S_j.
 ```
 
 We exhibit weights at every prefix length $`k\ge2`$ such that $`H_k`$ has simple eigenvalues within every spin multiplicity block and the eigenvalues of different blocks are disjoint. At $`k=2`$, take distinct nonzero weights. The single exchange distinguishes the singlet and triplet.
@@ -130,14 +130,14 @@ At even $`n`$ this produces a simple spectrum witness in the singlet. Since the 
 
 ## Four and six spins
 
-With four spins the singlet multiplicity is two. Let $`P_{ij}`$ exchange two spins. On the singlet multiplicity, complementary pairs give the same operator, for example $`P_{12}=P_{34}`$. In a basis that couples pairs 12 and 34 first, the only singlet channels are singlet–singlet and triplet–triplet, so the two swaps have the same eigenvalues on both. Relabeling proves the other two equalities. The three representatives $`P_{12},P_{13},P_{14}`$ are traceless and sum to zero, using $`\sum_{i<j}P_{ij}=0`$ on the singlet and $`P_{ij}=2\mathbf S_i\cdot\mathbf S_j+I/2`$. The representatives $`P_{12}`$ and $`P_{13}`$ are linearly independent. On the paired state $`|s_{12}\rangle |s_{34}\rangle`$ their expectations are $`-1`$ and $`1/2`$, and both are Hermitian involutions. Thus the only scalar exchange combination of these three has all coefficients equal.
+With four spins the singlet multiplicity is two. Let $`P_{ij}`$ exchange two spins. On the singlet multiplicity, complementary pairs give the same operator, for example $`P_{12}=P_{34}`$. In a basis that couples pairs 12 and 34 first, the only singlet channels are singlet–singlet and triplet–triplet, so the two swaps have the same eigenvalues on both. Relabeling proves the other two equalities. The three representatives $`P_{12},P_{13},P_{14}`$ are traceless and sum to zero, using $`\sum_{i\lt j}P_{ij}=0`$ on the singlet and $`P_{ij}=2\mathbf S_i\cdot\mathbf S_j+I/2`$. The representatives $`P_{12}`$ and $`P_{13}`$ are linearly independent. On the paired state $`|s_{12}\rangle |s_{34}\rangle`$ their expectations are $`-1`$ and $`1/2`$, and both are Hermitian involutions. Thus the only scalar exchange combination of these three has all coefficients equal.
 
 The coefficients of the three exchanges in $`H_4`$ are proportional to $`x_1x_2+x_3x_4`$, $`x_1x_3+x_2x_4`$, and $`x_1x_4+x_2x_3`$. The first two differ by $`(x_1-x_4)(x_2-x_3)`$, which is nonzero for distinct weights. The full four-spin singlet is therefore never a code of rank two for distinct weights. This statement concerns encoders restricted to the singlet sector.
 
 The six-spin singlet has dimension five and always admits a rank-three code. One exact witness uses weights $`x=(0,1,2,3,4,5)`$ and a target susceptibility of $`35/12`$. In the $`J_z=0`$ computational basis index the states by the three down spins $`S`$ and form the raising matrix $`T_{R,S}=\mathbf 1\{R\subset S\}`$ with two-element row labels $`R`$. Its kernel is the singlet. If $`Q`$ is any rational basis matrix for this kernel and $`g_S=15/2-\sum_{i\in S}x_i`$, then the susceptibility is represented in those coordinates by
 
 ```math
-(Q^\mathsf{T}Q)^{-1}Q^\mathsf{T}\operatorname{diag}(g_S^2)Q.
+(Q^\mathsf{T}Q)^{-1}Q^\mathsf{T}\mathrm{diag}(g_S^2)Q.
 ```
 
 Its monic characteristic polynomial in $`u`$ is
