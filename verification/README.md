@@ -14,4 +14,6 @@ Two unitary simulations exercise the same qutrit recovery. A static $`z`$ gradie
 
 A separate rank-four static test uses a tilted gradient axis and an input entangled with a reference on the two extremal susceptibility directions. At angle $`0.0025`$, the recovered infidelity divided by the squared angle is $`0.28407492`$, close to the leading coefficient $`0.28406115`$ from the [static frontier](../science/static-frontier.md).
 
-The scripts check these finite examples. The dimension and worst-case error bounds follow from the [theorem and proof](../science/theorem.md).
+The [two-profile extension](../science/two-profile-recovery.md) adds exact checks of the six-spin qubit's Gram matrix, the rank-three determinant obstruction, the two inertia tests used in its quadratic error floor, and the finite-field certificate for the generic dimension. The same command checks a six-syndrome decoder against a three-interval history with ramp and local fields coupled to noncommuting operators on one qubit bath. The fidelity includes every output, including the decoder's failure branch. At strength $`0.01`$ the recovered infidelity is about $`2.62\times10^{-9}`$, within the proved bound and consistent with quartic scaling under further strength reduction.
+
+The dimension and worst-case error bounds follow from the [single-profile theorem](../science/theorem.md) and the [two-profile proof](../science/two-profile-recovery.md).

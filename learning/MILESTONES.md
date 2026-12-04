@@ -1,6 +1,6 @@
 # Spin-gradient memory through 30 milestones
 
-This map follows the proof of a sharp storage dimension and an explicit deterministic endpoint recovery. M01–M11 establish the prerequisites. M12–M30 develop the construction, converse, and comparisons. The [Preskill bridge](PRESKILL_BRIDGE.md) identifies the relevant sections of the single educational anchor. The [theorem](../science/theorem.md) and [operational account](../science/operation-and-resources.md) give the full scientific statements.
+This map follows the proof of sharp storage dimensions and deterministic endpoint recovery. M01–M11 establish the prerequisites. M12–M30 develop the construction, converse, and comparisons. The [Preskill bridge](PRESKILL_BRIDGE.md) identifies the relevant sections of the single educational anchor. The [single-profile theorem](../science/theorem.md), [two-profile recovery](../science/two-profile-recovery.md), and [operational account](../science/operation-and-resources.md) give the full scientific statements.
 
 ## Background and preliminaries
 
@@ -150,16 +150,16 @@ This map follows the proof of a sharp storage dimension and an explicit determin
 **Target.** Reduce the susceptibility to the three complementary exchange pairs and test when its traceless part can vanish.  
 **Prerequisites.** M14, M20–M21. **Connection.** Distinct coefficients obstruct the full singlet encoding. [Finite examples](../science/theorem.md#four-and-six-spins)
 
-### M25 A six-spin qutrit
+### M25 The six-spin dimension tradeoff
 
-**Question.** How do six equally spaced coefficients allow three logical levels?  
-**Target.** Identify the double eigenspace and construct one additional vector from eigenvalues on opposite sides of it. Check all compressed cross terms.  
-**Prerequisites.** M11, M21, M24. **Connection.** The witness remains valid even though this symmetric profile has a repeated eigenvalue. [Finite examples](../science/theorem.md#four-and-six-spins)
+**Question.** How many logical levels survive when a local site field accompanies the ramp?\
+**Target.** Construct the ramp qutrit by pairing eigenvalues across its double eigenspace. Then check the two-profile qubit and apply interlacing to the ramp, cross term, and their sum.\
+**Prerequisites.** M11, M15–M17, M21, M24. **Connection.** The same six-spin register supports three levels for the ramp and two when both histories must share a decoder. [Ramp qutrit](../science/theorem.md#four-and-six-spins) · [Local-field qubit](../science/two-profile-recovery.md#an-exact-six-spin-qubit)
 
 ### M26 Independent finite tests
 
 **Question.** What can the exact arithmetic and dynamical simulations each check?  
-**Target.** Rebuild the singlet basis as the kernel of total raising. Distinguish exact spectral verification from finite simulations of the fidelity.  
+**Target.** Rebuild the singlet basis as the kernel of total raising. Check the exact two-profile compression and obstruction, then exercise the common decoder with noncommuting coefficients on a shared bath.\
 **Prerequisites.** M12, M18–M19, M24–M25. **Connection.** The analytic theorem determines the worst-case scope. [Verification](../verification/README.md)
 
 ### M27 A matched passive baseline
@@ -171,17 +171,17 @@ This map follows the proof of a sharp storage dimension and an explicit determin
 ### M28 Profile mismatch
 
 **Question.** Which part of a calibration error is invisible to the singlet model?  
-**Target.** Remove a uniform offset, bound the integrated norm of the remaining mismatch, and determine when its first-order contribution competes with the Dyson remainder.  
-**Prerequisites.** M08–M09, M18–M19. **Connection.** A fixed nonuniform mismatch can reintroduce a quadratic infidelity scale. [Operational account](../science/operation-and-resources.md)
+**Target.** Remove a uniform offset and bound the integrated norm of the remaining mismatch. If its spatial profile is supplied, test whether it can enter the decoder through the cross susceptibility.\
+**Prerequisites.** M08–M09, M18–M19, M25. **Connection.** A local field can be corrected at a smaller code dimension even when it gives quadratic infidelity for a nominal ramp decoder. [Calibration](../science/operation-and-resources.md#calibration-mismatch) · [Qutrit error floor](../science/two-profile-recovery.md#a-quantitative-qutrit-error-floor)
 
 ### M29 Paying for the recovery
 
 **Question.** Which operations and resources are required at the endpoints?  
-**Target.** Account for profile-dependent compilation, logical embedding, syndrome transfer, and discarded workspace. Explain what additional assumptions a local or fault-tolerant depth claim would need.  
-**Prerequisites.** M16–M17, M25, M28. **Connection.** Encoding dimension alone gives no implementation cost. [Operational account](../science/operation-and-resources.md)
+**Target.** Count the required spin-one profile syndrome copies. Find them among four discarded spins in the exchange-only endpoint, and identify the fresh singlet pair and the encoded output.\
+**Prerequisites.** M16–M17, M25, M28. **Connection.** The exchange construction determines workspace under its output contract. Pulse counts and noise during operations require further controls. [Operational account](../science/operation-and-resources.md) · [Exchange-only output](../science/two-profile-recovery.md#exchange-only-output-to-a-singlet-qubit)
 
 ### M30 Explain the complete memory
 
 **Question.** Which assumptions support each of the main conclusions?  
-**Target.** Reconstruct the singlet restriction, the role of the one supplied spatial profile, the exact dimension, and the deterministic fidelity bound. Explain what the six-spin check shows and what a multi-profile experiment would still need.  
-**Prerequisites.** M19–M29. **Connection.** The construction, converse, and costs distinguish a proved endpoint guarantee from its potential use in a device. [Theorem](../science/theorem.md) · [Verification](../verification/README.md) · [Operational account](../science/operation-and-resources.md)
+**Target.** Reconstruct the singlet restriction, the supplied spatial profiles, the exact dimensions, and the deterministic fidelity bound. Explain why the qutrit obstruction holds for every fixed decoder and how an experiment could test the two-profile qubit.\
+**Prerequisites.** M19–M29. **Connection.** The construction and converse connect the physical field model to a priced endpoint procedure. [Two-profile recovery](../science/two-profile-recovery.md) · [Verification](../verification/README.md)

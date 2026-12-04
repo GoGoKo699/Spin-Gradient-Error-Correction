@@ -56,19 +56,21 @@ def singlet_basis(weights):
     return basis, labels, gradient_z
 
 
-def susceptibility_polynomial(basis, gradient_z):
-    """Return monic coefficients of the exact singlet susceptibility polynomial."""
-    transpose = list(zip(*basis))
-    gram = multiply(transpose, basis)
-    weighted = [
-        [value * g**2 for value in row] for row, g in zip(basis, gradient_z)
-    ]
-    form = multiply(transpose, weighted)
+def diagonal_form(basis, diagonal):
+    weighted = [[value * weight for value in row] for row, weight in zip(basis, diagonal)]
+    return multiply(list(zip(*basis)), weighted)
+
+
+def operator_from_form(gram, form):
     dimension = len(gram)
     augmented, pivots = reduced_rows([g + f for g, f in zip(gram, form)])
     assert pivots == list(range(dimension))
-    operator = [row[dimension:] for row in augmented]
+    return [row[dimension:] for row in augmented]
 
+
+def characteristic_polynomial(operator):
+    """Return descending monic coefficients via Newton's identities."""
+    dimension = len(operator)
     # Newton's identities convert traces of powers into characteristic coefficients.
     coefficients = [Fraction(1)]
     power = operator
@@ -83,12 +85,95 @@ def susceptibility_polynomial(basis, gradient_z):
     return coefficients
 
 
+def susceptibility_polynomial(basis, gradient_z):
+    gram = multiply(list(zip(*basis)), basis)
+    form = diagonal_form(basis, [value**2 for value in gradient_z])
+    return characteristic_polynomial(operator_from_form(gram, form))
+
+
 def convolve(left, right):
     result = [0] * (len(left) + len(right) - 1)
     for i, a in enumerate(left):
         for j, b in enumerate(right):
             result[i + j] += a * b
     return result
+
+
+def determinant(matrix):
+    rows = [[Fraction(value) for value in row] for row in matrix]
+    value = Fraction(1)
+    for column in range(len(rows)):
+        pivot = next((i for i in range(column, len(rows)) if rows[i][column]), None)
+        if pivot is None:
+            return Fraction(0)
+        if pivot != column:
+            rows[column], rows[pivot] = rows[pivot], rows[column]
+            value = -value
+        diagonal = rows[column][column]
+        value *= diagonal
+        for i in range(column + 1, len(rows)):
+            scale = rows[i][column] / diagonal
+            rows[i] = [entry - scale * leading for entry, leading in zip(rows[i], rows[column])]
+    return value
+
+
+def combine_matrices(left, right, weight):
+    return [[a + weight * b for a, b in zip(row_a, row_b)] for row_a, row_b in zip(left, right)]
+
+
+def check_generic_obstruction(a_matrix, b_matrix):
+    """Certify the eigenvalue-sum obstruction in the finite field of order 19."""
+    prime = 19
+    scaled_a = [[12 * value for value in row] for row in a_matrix]
+    scaled_b = [[12 * value for value in row] for row in b_matrix]
+    assert all(value.denominator == 1 for matrix in (scaled_a, scaled_b) for row in matrix for value in row)
+    a_polynomial = characteristic_polynomial(scaled_a)
+    b_polynomial = characteristic_polynomial(scaled_b)
+    root_factorization = convolve(convolve([1, -5], [1, 4]), [1, 27, 243, 729])
+    assert all((a - b) % prime == 0 for a, b in zip(b_polynomial, root_factorization))
+    scaled_sum = combine_matrices(scaled_a, scaled_b, 1)
+    size = len(scaled_sum)
+    identity = [[int(i == j) for j in range(size)] for i in range(size)]
+    for root, expected in zip((5, -4, -9), (4, 1, 17)):
+        shifted_sum = combine_matrices(scaled_sum, identity, -root)
+        evaluation = identity
+        for coefficient in a_polynomial[1:]:
+            evaluation = combine_matrices(multiply(evaluation, shifted_sum), identity, coefficient)
+            evaluation = [[value % prime for value in row] for row in evaluation]
+        assert determinant(evaluation) % prime == expected
+
+
+def check_two_profile_exact(basis, ramp, local):
+    """Check the exact encoder, rank-three obstruction, and inertia witnesses."""
+    ramp_square = [value**2 for value in ramp]
+    cross_products = [x * y for x, y in zip(ramp, local)]
+    gram = multiply(list(zip(*basis)), basis)
+    a_form = diagonal_form(basis, ramp_square)
+    b_form = diagonal_form(basis, cross_products)
+    a_matrix = operator_from_form(gram, a_form)
+    b_matrix = operator_from_form(gram, b_form)
+    b_coefficients = convolve(convolve([4, 3], [144, 216, 5]), [144, 216, 37])
+    assert characteristic_polynomial(b_matrix) == [Fraction(value, 82944) for value in b_coefficients]
+
+    shift = combine_matrices(combine_matrices(a_form, b_form, 1), gram, Fraction(-13, 6))
+    assert -determinant(shift) / determinant(gram) == Fraction(1573, 3888)
+    for sign, threshold in ((1, Fraction(13, 5)), (-1, Fraction(22, 5))):
+        shift = combine_matrices(combine_matrices(a_form, b_form, 2 * sign), gram, -threshold)
+        minors = [Fraction(1)] + [
+            determinant([row[:size] for row in shift[:size]]) for size in range(1, 6)
+        ]
+        pivots = [current / previous for previous, current in zip(minors, minors[1:])]
+        assert sum(value < 0 for value in pivots) == 2
+        assert sum(value > 0 for value in pivots) == 3
+    check_generic_obstruction(a_matrix, b_matrix)
+
+    coefficients = [[0, 2], [-1, 6], [1, 6], [0, -8], [0, 7]]
+    code = multiply(basis, coefficients)
+    diags = ([1] * len(ramp), ramp_square, cross_products, [value**2 for value in local])
+    for diagonal, expected in zip(diags, ((12, 1716), (35, 5005), (-5, -715), (3, 429))):
+        assert diagonal_form(code, diagonal) == [[expected[0], 0], [0, expected[1]]]
+    print("Two-profile qubit: exact compression, qutrit obstruction, and inertia verified.")
+    return code
 
 
 def collective_components(weights):
@@ -220,16 +305,20 @@ def check_bath_history(code, gradients, recovery):
         (0.32, 3 * np.kron(jx, z) + np.kron(jz, y), np.kron(gx, x) + 0.1 * np.kron(gz, y)),
         (0.37, 2 * np.kron(jy, x) - np.kron(jx, y), np.kron(gy, z) - 0.25 * np.kron(gz, x)),
     ]
-    gradient_norm = sum(t * np.linalg.norm(gradient, ord=2) for t, _, gradient in schedule)
     np.testing.assert_allclose(np.linalg.norm(jz @ code), 0.0, atol=1e-12)
+    print("Two noncommuting intervals with a shared qubit bath")
+    check_shared_bath_schedule(code, recovery, schedule, [0.6, 0.3, 0.1])
 
-    # The qutrit is entangled with an untouched reference, with a nondiagonal marginal.
-    reference_basis = np.fft.fft(np.eye(3)) / np.sqrt(3)
-    target = reference_basis @ np.diag(np.sqrt([0.6, 0.3, 0.1]))
+
+def check_shared_bath_schedule(code, recovery, schedule, schmidt_weights):
+    gradient_norm = sum(t * np.linalg.norm(gradient, ord=2) for t, _, gradient in schedule)
+    rank = len(schmidt_weights)
+    # The logical input is entangled with an untouched reference, with a nondiagonal marginal.
+    reference_basis = np.fft.fft(np.eye(rank)) / np.sqrt(rank)
+    target = reference_basis @ np.diag(np.sqrt(schmidt_weights))
     bath_input = np.array([[1], [1j]]) / np.sqrt(2)
     initial = np.kron(code @ target, bath_input)
     rates = []
-    print("Two noncommuting intervals with a shared qubit bath")
     print("strength    recovered infidelity   uniform bound")
     for strength in (0.02, 0.01, 0.005, 0.0025):
         state = initial
@@ -242,6 +331,34 @@ def check_bath_history(code, gradients, recovery):
         rates.append(infidelity / strength**4)
         print(f"{strength:9.4g} {infidelity:20.10g} {bound:20.10g}")
     np.testing.assert_allclose(rates[-2:], [rates[-1]] * 2, rtol=0.02)
+
+
+def check_two_profile_history(exact_code, labels, ramp_gradients):
+    code = np.zeros((64, 2))
+    code[labels] = np.asarray(exact_code, dtype=float) / np.sqrt([12, 1716])
+    local_gradients = collective_components([1, 0, 0, 0, 0, 0])
+    gram = np.array([[35, -5], [-5, 3]]) / 12
+    values, modes = np.linalg.eigh(gram)
+    normalized_gradients = [
+        (mode[0] * ramp + mode[1] * local) / np.sqrt(value)
+        for value, mode in zip(values, modes.T)
+        for ramp, local in zip(ramp_gradients, local_gradients)
+    ]
+    recovery = recovery_for_code(code, normalized_gradients, np.eye(2))
+
+    x = np.array([[0, 1], [1, 0]], dtype=complex)
+    y = np.array([[0, -1j], [1j, 0]])
+    z = np.diag([1.0, -1.0])
+    jx, jy, jz = collective_components([1] * 6)
+    gx, gy, gz = ramp_gradients
+    lx, ly, lz = local_gradients
+    schedule = [
+        (0.32, 3 * np.kron(jx, z) + np.kron(jz, y), np.kron(gx, x) + 0.4 * np.kron(lz, y)),
+        (0.37, 2 * np.kron(jy, x) - np.kron(jx, y), np.kron(gy, z) - 0.3 * np.kron(lx, x) + 0.2 * np.kron(lz, z)),
+        (0.21, np.kron(jx, y) - 0.4 * np.kron(jz, x), 0.6 * np.kron(gz, x) + 0.5 * np.kron(ly, z)),
+    ]
+    print("Ramp and local field with noncommuting coefficients on one bath")
+    check_shared_bath_schedule(code, recovery, schedule, [0.63, 0.37])
 
 
 def main():
@@ -269,6 +386,9 @@ def main():
     check_static(code, gradients, recovery)
     check_bath_history(code, gradients, recovery)
     check_static_frontier(values, eigenstates, gradients)
+    _, _, local_diagonal = singlet_basis([1, 0, 0, 0, 0, 0])
+    exact_qubit = check_two_profile_exact(basis6, diagonal6, local_diagonal)
+    check_two_profile_history(exact_qubit, labels6, gradients)
     print("All checks passed.")
 
 
