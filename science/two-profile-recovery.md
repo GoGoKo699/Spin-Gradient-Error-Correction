@@ -59,7 +59,7 @@ U=QV,\qquad
 U^\dagger U=\begin{pmatrix}12&0\\0&1716\end{pmatrix}.
 ```
 
-For the two $`z`$ operators, their diagonal on a three-down-spin subset $`D`$ is $`\sum_i x_i^{(r)}/2-\sum_{i\in D}x_i^{(r)}`$. Substitution gives $`U^\dagger G_{1,z}^2U=\operatorname{diag}(35,5005)`$ and $`U^\dagger G_{1,z}G_{2,z}U=\operatorname{diag}(-5,-715)`$. Along with $`G_{2,z}^2=I/4`$, these give the exact normalized Gram matrix
+For the two $`z`$ operators, their diagonal on a three-down-spin subset $`D`$ is $`\sum_i x_i^{(r)}/2-\sum_{i\in D}x_i^{(r)}`$. Substitution gives $`U^\dagger G_{1,z}^2U=\mathrm{diag}(35,5005)`$ and $`U^\dagger G_{1,z}G_{2,z}U=\mathrm{diag}(-5,-715)`$. Along with $`G_{2,z}^2=I/4`$, these give the exact normalized Gram matrix
 
 ```math
 K=\begin{pmatrix}
@@ -91,8 +91,8 @@ To verify that it is a nonzero polynomial, scale the three operators by twelve a
 On the equally spaced device, center the ramp by subtracting $`5/2`$ from each site. This leaves $`A`$ and $`B`$ on the singlet unchanged. Define the two test fields $`E_\pm=G_{1,z}\pm G_{2,z}`$ and apply $`\exp(-i\theta E_\pm)`$ in two separate experiments. They have norm at most five in the chosen units. Their squares compressed to the singlet are $`A\pm2B+I/4`$. Exact inertia gives
 
 ```math
-\operatorname{med}(A+2B)>13/5,\qquad
-\operatorname{med}(A-2B)>22/5.
+\mathrm{med}(A+2B)>13/5,\qquad
+\mathrm{med}(A-2B)>22/5.
 ```
 
 In each threshold test the corresponding shifted form has two negative pivots and three positive pivots. Since the median of $`A`$ is $`35/12`$, the sum of the medians of $`A+2B`$ and $`A-2B`$ exceeds twice that of $`A`$ by more than $`7/6`$.
