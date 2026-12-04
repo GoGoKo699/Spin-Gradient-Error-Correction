@@ -1,11 +1,12 @@
 # Spin Gradient Error Correction
 
-> Exact logical dimension for deterministic first-order gradient recovery in a spin singlet, with a calibrated spatial profile and arbitrary collective spin–bath history.
+> Exact logical dimensions for deterministic spin-gradient recovery in a singlet, including a ramp and fluctuating field at one site.
 
 ## Science
 
 - [Project overview](README.md): question, main result, and reading routes.
 - [Main theorem](science/theorem.md): model, Wigner–Eckart reduction, converse, generic simple spectrum, and exact small-register examples.
+- [Two-profile theorem](science/two-profile-recovery.md) gives the joint susceptibility, the exact six-spin qubit and qutrit obstruction, and the exchange-only output contract.
 - [Static frontier](science/static-frontier.md): optimal leading residual coefficient for fixed-axis rotation and rank k.
 - [Operation and resources](science/operation-and-resources.md): recovery flags, profile mismatch, passive and gap/echo comparisons, repeated recovery and gate costs.
 - [Related work](references/RELATED_WORK.md): inherited tools and distinctions from previous physical models.
@@ -16,4 +17,4 @@
 - [Project milestones](learning/MILESTONES.md): a 30-step path from model to results.
 - [Validation](verification/README.md): commands, exact spectra and finite simulations.
 
-Keep the singlet restriction, fixed endpoint recovery, bounded Hamiltonian gradient model, and worst-case reference-entangled fidelity convention together. The calibrated datum is a spatial profile up to an additive constant. The vector history and bath coefficients are not supplied.
+Keep the singlet restriction, fixed endpoint recovery, bounded Hamiltonian gradient model, and worst-case reference-entangled fidelity convention together. The calibrated data are the spatial profiles up to additive constants. The vector history and bath coefficients are unknown.

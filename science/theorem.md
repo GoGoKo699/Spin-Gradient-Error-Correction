@@ -1,5 +1,7 @@
 # Exact spin-gradient correction in a singlet register
 
+This page treats one supplied spatial profile. The [joint recovery theorem](two-profile-recovery.md) gives the fixed-recovery condition when two profiles act and the exact six-spin dimension when one profile is a local field.
+
 ## Model and criterion
 
 Let $`n=2m`$ spin-half particles have spin operators $`S_i^a=\sigma_i^a/2`$ in units with $`\hbar=1`$. Write $`J_a=\sum_i S_i^a`$ and decompose the register under collective rotations as

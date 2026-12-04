@@ -1,5 +1,7 @@
 # Recovery, calibration, and resources
 
+This page accounts for the single-profile decoder and its mismatched calibration. The [two-profile recovery](two-profile-recovery.md) includes an exchange-only implementation with a four-spin singlet output when the second profile is a local field.
+
 ## A deterministic endpoint operation
 
 Use spin operators $`S_i^a=\sigma_i^a/2`$ and the calibrated gradient $`G_a=\sum_i x_i S_i^a`$, for $`a\in\{x,y,z\}`$. Let $`C`$ be the logical isometry into total spin zero. Its columns are orthonormal and it obeys $`C^\dagger G_aG_b C=\lambda\delta_{ab}I`$. For $`\lambda>0`$, define the four isometries
@@ -114,4 +116,4 @@ to an $`n`$-qubit unitary. A projector onto the union of these joint label state
 
 This is a gate-model realization with arbitrary pair connectivity and continuous one-qubit rotations. Generic unitary synthesis supplies an $`O(4^n)`$ gate upper bound for each compiled endpoint, and reversible checking of the labelled support uses only a polynomial additional cost. The synthesis bound counts endpoint gates. The implementation also requires profile calibration, classical eigensystem computation, workspace, and syndrome discard. The experimental cost of obtaining the profile depends on the device and is outside the gate bound. No rate or depth advantage under exchange-only geometry follows from this generic cost. For one operation implemented within half-diamond error $`\eta`$ on the relevant full channel, the infidelity bound incurs at most an additional $`\eta`$. Applying such a gate-error bound through many intervals with a retained bath requires the bound to cover the joint register–bath map during the endpoint, or an explicit spectator-bath implementation premise. [Shende, Bullock, and Markov, IEEE Transactions on Computer-Aided Design 25, 1000–1010 (2006)](https://arxiv.org/abs/quant-ph/0406176)
 
-The calibrated single-mode model addresses rotations and known-profile gradients. Independent spatial modes, Markovian limits of unbounded noise, faulty reset, and native exchange-only compilation have separate resource and error laws.
+If the mismatch is known to lie in one supplied local-field mode, [compile both profile syndromes](two-profile-recovery.md#joint-susceptibility-and-fixed-recovery) to recover quartic behavior at the smaller logical dimension. Markovian limits of unbounded noise, faulty reset, and native exchange pulse counts require separate resource and error analysis.
