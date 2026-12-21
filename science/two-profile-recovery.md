@@ -1,6 +1,6 @@
 # Recovering from a ramp and a local spin field
 
-A six-spin singlet can protect a logical qutrit from a calibrated ramp with unknown time dependence. If an independent fluctuating field can also act at one site, the exact protected dimension at equal spacing is two. The qubit below has a single deterministic endpoint decoder for both fields, including when their histories are noncommuting operators on the same bath.
+A six-spin singlet can protect a logical qutrit from a calibrated ramp with unknown time dependence. If an independent fluctuating field can also act at one site, the exact protected dimension at equal spacing is two. The qubit below has a single deterministic endpoint decoder for both fields, including when their histories are noncommuting operators on the same bath. The [arbitrary-local-field theorem](arbitrary-local-fields.md) removes the two-profile restriction and proves the exact minimum register size for a protected singlet qubit.
 
 ## Joint susceptibility and fixed recovery
 

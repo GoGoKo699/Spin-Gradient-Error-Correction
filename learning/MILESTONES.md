@@ -1,6 +1,6 @@
 # Spin-gradient memory through 30 milestones
 
-This map follows the proof of sharp storage dimensions and deterministic endpoint recovery. M01–M11 establish the prerequisites. M12–M30 develop the construction, converse, and comparisons. The [Preskill bridge](PRESKILL_BRIDGE.md) identifies the relevant sections of the single educational anchor. The [single-profile theorem](../science/theorem.md), [two-profile recovery](../science/two-profile-recovery.md), and [operational account](../science/operation-and-resources.md) give the full scientific statements.
+This map follows the proof of sharp storage dimensions and deterministic endpoint recovery. M01–M11 establish the prerequisites. M12–M30 develop the construction, converse, and comparisons. The [Preskill bridge](PRESKILL_BRIDGE.md) identifies the relevant sections of the single educational anchor. The [single-profile theorem](../science/theorem.md), [two-profile recovery](../science/two-profile-recovery.md), [arbitrary-local-field theorem](../science/arbitrary-local-fields.md), and [operational account](../science/operation-and-resources.md) give the full scientific statements.
 
 ## Background and preliminaries
 
@@ -154,34 +154,34 @@ This map follows the proof of sharp storage dimensions and deterministic endpoin
 
 **Question.** How many logical levels survive when a local site field accompanies the ramp?\
 **Target.** Construct the ramp qutrit by pairing eigenvalues across its double eigenspace. Then check the two-profile qubit and apply interlacing to the ramp, cross term, and their sum.\
-**Prerequisites.** M11, M15–M17, M21, M24. **Connection.** The same six-spin register supports three levels for the ramp and two when both histories must share a decoder. [Ramp qutrit](../science/theorem.md#four-and-six-spins) · [Local-field qubit](../science/two-profile-recovery.md#an-exact-six-spin-qubit)
+**Prerequisites.** M11, M15–M17, M21, M24. **Connection.** The same six-spin register supports three levels for the ramp and two when both histories must share a decoder. Compare the calibrated result with [profile mismatch and its action bound](../science/operation-and-resources.md#calibration-mismatch). [Ramp qutrit](../science/theorem.md#four-and-six-spins) · [Local-field qubit](../science/two-profile-recovery.md#an-exact-six-spin-qubit)
 
-### M26 Independent finite tests
+### M26 All-site recovery without calibration
 
-**Question.** What can the exact arithmetic and dynamical simulations each check?  
-**Target.** Rebuild the singlet basis as the kernel of total raising. Check the exact two-profile compression and obstruction, then exercise the common decoder with noncommuting coefficients on a shared bath.\
-**Prerequisites.** M12, M18–M19, M24–M25. **Connection.** The analytic theorem determines the worst-case scope. [Verification](../verification/README.md)
+**Question.** When can a single decoder handle completely unknown local vector fields?  
+**Target.** Apply the perturbative Stinespring converse to each static site field with the same decoder. Use spin symmetry to reduce the full error products to the scalar site Gram matrix and count its positive modes.  
+**Prerequisites.** M05, M12–M20, M25. **Connection.** Positive Gram modes are independent spin-one multiplicity flags, while null modes annihilate the code. [Arbitrary-local-field criterion](../science/arbitrary-local-fields.md#model-and-exact-recovery-criterion)
 
-### M27 A matched passive baseline
+### M27 The six-spin impossibility
 
-**Question.** How should passive storage, a leakage flag, and endpoint correction be compared?  
-**Target.** Match the logical rank and gradient model. Account for every attempt and separate leakage probability from accepted-state quality.  
-**Prerequisites.** M02, M19, M21, M26. **Connection.** The quadratic passive penalty and quartic deterministic bound answer the same storage question under different recovery access. [Operational account](../science/operation-and-resources.md)
+**Question.** Can an extra null mode evade the dimension count?  
+**Target.** Compare the product of logical dimension and Gram rank to the spin-one multiplicity. Use commutators to generate higher powers of a nonconstant null profile, then apply Vandermonde inversion to its equal-valued clusters. Analyze the even partitions of six.  
+**Prerequisites.** M06–M07, M24, M26. **Connection.** A degenerate syndrome forces a smaller product-singlet space; the four-spin pair susceptibility excludes its last potential qubit. [Converse](../science/arbitrary-local-fields.md#why-fewer-than-eight-spins-cannot-work)
 
-### M28 Profile mismatch
+### M28 The parity code and its architectural limit
 
-**Question.** Which part of a calibration error is invisible to the singlet model?  
-**Target.** Remove a uniform offset and bound the integrated norm of the remaining mismatch. If its spatial profile is supplied, test whether it can enter the decoder through the cross susceptibility.\
-**Prerequisites.** M08–M09, M18–M19, M25. **Connection.** A local field can be corrected at a smaller code dimension even when it gives quadratic infidelity for a nominal ramp decoder. [Calibration](../science/operation-and-resources.md#calibration-mismatch) · [Qutrit error floor](../science/two-profile-recovery.md#a-quantitative-qutrit-error-floor)
+**Question.** How can two four-spin blocks store a qubit without exposing which logical Y eigenstate each block occupies?  
+**Target.** Establish that real-symmetric two-spin susceptibilities have equal diagonal entries in the logical Y basis, while orthogonality of the other block eliminates logical cross terms. Generalize to even parity in many blocks and use one pair exchange to prove the block architecture's upper bound.  
+**Prerequisites.** M05, M11, M21, M26–M27. **Connection.** The parity code achieves the eight-spin minimum and the optimal product-block dimension, not necessarily the unrestricted global optimum. [Encoder](../science/arbitrary-local-fields.md#an-exact-encoder-at-eight-spins) · [Block law](../science/arbitrary-local-fields.md#an-exact-block-architecture-dimension-law)
 
-### M29 Paying for the recovery
+### M29 Compare recovery resources and passive protection
 
-**Question.** Which operations and resources are required at the endpoints?  
-**Target.** Count the required spin-one profile syndrome copies. Find them among four discarded spins in the exchange-only endpoint, and identify the fresh singlet pair and the encoded output.\
-**Prerequisites.** M16–M17, M25, M28. **Connection.** The exchange construction determines workspace under its output contract. Pulse counts and noise during operations require further controls. [Operational account](../science/operation-and-resources.md) · [Exchange-only output](../science/two-profile-recovery.md#exchange-only-output-to-a-singlet-qubit)
+**Question.** What do the endpoint decoders require relative to passive storage?  
+**Target.** Count spin-one flags for the one-, two- and all-site models; compare the eight-spin encoder's six flags with available discarded-spin multiplicities. Match the logical rank and field model when comparing passive infidelity, recorded leakage, energetic suppression and deterministic recovery.  
+**Prerequisites.** M02, M16–M19, M25–M28. **Connection.** Fixed recovery and all-trial accounting distinguish full correction from postselected storage. The exchange-only workspace statement does not price pulses or storage-time control. [Operations](../science/operation-and-resources.md) · [All-site resources](../science/arbitrary-local-fields.md#endpoint-resources-and-interpretation)
 
-### M30 Explain the complete memory
+### M30 Independent finite tests and complete memory
 
-**Question.** Which assumptions support each of the main conclusions?  
-**Target.** Reconstruct the singlet restriction, the supplied spatial profiles, the exact dimensions, and the deterministic fidelity bound. Explain why the qutrit obstruction holds for every fixed decoder and how an experiment could test the two-profile qubit.\
-**Prerequisites.** M19–M29. **Connection.** The construction and converse connect the physical field model to a priced endpoint procedure. [Two-profile recovery](../science/two-profile-recovery.md) · [Verification](../verification/README.md)
+**Question.** Which assumptions and evidence support each dimension and fidelity conclusion?  
+**Target.** Rebuild the singlet basis, verify both calibrated encoders and the all-site Gram matrix, and use a shared-bath history to test quartic scaling of the deterministic decoder. Reconstruct the six-spin no-go and the eight-spin construction analytically.  
+**Prerequisites.** M19–M29. **Connection.** The finite checks corroborate the encoders and dynamics; the analytic proof establishes the uniform guarantee and minimal register size. [Verification](../verification/README.md) · [All-site proof](../science/arbitrary-local-fields.md)

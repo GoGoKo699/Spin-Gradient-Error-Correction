@@ -1,10 +1,11 @@
 # Spin Gradient Error Correction
 
-> Exact logical dimensions for deterministic spin-gradient recovery in a singlet, including a ramp and fluctuating field at one site.
+> Exact logical dimensions for deterministic spin-gradient recovery in a singlet, including an exact eight-spin minimum without spatial calibration and a scalable parity code.
 
 ## Science
 
 - [Project overview](README.md): question, main result, and reading routes.
+- [Arbitrary local fields](science/arbitrary-local-fields.md): same fixed-recovery Gram criterion for every site, sharp eight-spin minimum, even-parity four-spin block encoder, optimal block dimension and exchange-only endpoint.
 - [Main theorem](science/theorem.md): model, Wigner–Eckart reduction, converse, generic simple spectrum, and exact small-register examples.
 - [Two-profile theorem](science/two-profile-recovery.md) gives the joint susceptibility, the exact six-spin qubit and qutrit obstruction, and the exchange-only output contract.
 - [Static frontier](science/static-frontier.md): optimal leading residual coefficient for fixed-axis rotation and rank k.
@@ -15,6 +16,6 @@
 
 - [Educational anchor](learning/PRESKILL_BRIDGE.md): Preskill, Chapter 7.
 - [Project milestones](learning/MILESTONES.md): a 30-step path from model to results.
-- [Validation](verification/README.md): commands, exact spectra and finite simulations.
+- [Validation](verification/README.md): commands, exact spectra and Gram matrices, parity-code checks and finite simulations.
 
-Keep the singlet restriction, fixed endpoint recovery, bounded Hamiltonian gradient model, and worst-case reference-entangled fidelity convention together. The calibrated data are the spatial profiles up to additive constants. The vector history and bath coefficients are unknown.
+Keep the singlet restriction, fixed endpoint recovery, bounded Hamiltonian gradient model, and worst-case reference-entangled fidelity convention together. Calibrated theorems supply spatial profiles up to additive constants; the all-site theorem supplies no spatial calibration. The vector history and bath coefficients are unknown. The product-block dimension is exact only for that architecture, while the eight-spin minimum covers unrestricted singlet encodings.
