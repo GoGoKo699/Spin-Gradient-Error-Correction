@@ -57,11 +57,10 @@ The dimension argument alone does not prove the six-spin obstruction: the unifor
 
 ### An extra null mode splits the singlet into clusters
 
-Let $`v`$ be a real vector in the kernel of $`g`$, and define $`G_v^a=\sum_i v_i S_i^a`$. The scalar Gram condition gives $`(G_v^z C)^\dagger(G_v^z C)=0`$, so $`G_v^z C=0`$. The code is a singlet, and rotating the physical axis shows that all three components annihilate the code. The collective generators annihilate it as well. For nonnegative integers $`p,q`$, with $`v_i^0=1`$, the site commutation relations imply
+Let $`v`$ be a real vector in the kernel of $`g`$, and define $`G_v^a=\sum_i v_i S_i^a`$. The scalar Gram condition gives $`(G_v^z C)^\dagger(G_v^z C)=0`$, so $`G_v^z C=0`$. The code is a singlet, and rotating the physical axis shows that all three components annihilate the code. The collective generators annihilate it as well. For each nonnegative integer $`p`$, write $`L_p^a=\sum_i v_i^p S_i^a`$, with $`v_i^0=1`$. Thus the collective generators are $`L_0^a`$ and the null-profile generators are $`L_1^a`$. The site commutation relations imply
 
 ```math
-\left[\sum_i v_i^p S_i^a,\sum_j v_j^q S_j^b\right]
-=i\sum_c\epsilon_{abc}\sum_i v_i^{p+q} S_i^c .
+[L_p^a,L_q^b]=i\sum_c\epsilon_{abc} L_{p+q}^c.
 ```
 
 If both operators on the left annihilate every stored vector, their commutator does too. Starting with powers zero and one, induction shows that each component for every power annihilates the code. For the distinct real values taken by $`v_i`$, the Vandermonde matrix is invertible. Taking real linear combinations of the powers therefore shows that the collective generators on each equal-value cluster also annihilate the code. Every cluster must be a singlet separately. The full code thus lies in the tensor product of those cluster singlets. Odd clusters have no spin zero and cannot occur for a nonzero code.
