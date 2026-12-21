@@ -1,6 +1,6 @@
 # Exact spin-gradient correction in a singlet register
 
-This page treats one supplied spatial profile. The [joint recovery theorem](two-profile-recovery.md) gives the fixed-recovery condition when two profiles act and the exact six-spin dimension when one profile is a local field.
+This page treats one supplied spatial profile. The [joint recovery theorem](two-profile-recovery.md) gives the fixed-recovery condition when two profiles act and the exact six-spin dimension when one profile is a local field. When no spatial profile is supplied, the [all-site theorem](arbitrary-local-fields.md) proves that eight spins are the minimum for a protected singlet qubit.
 
 ## Model and criterion
 

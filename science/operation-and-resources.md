@@ -1,6 +1,6 @@
 # Recovery, calibration, and resources
 
-This page accounts for the single-profile decoder and its mismatched calibration. The [two-profile recovery](two-profile-recovery.md) includes an exchange-only implementation with a four-spin singlet output when the second profile is a local field.
+This page accounts for the single-profile decoder and its mismatched calibration. The [two-profile recovery](two-profile-recovery.md) includes an exchange-only implementation with a four-spin singlet output when the second profile is a local field. The [all-site decoder](arbitrary-local-fields.md#endpoint-resources-and-interpretation) removes that calibration requirement and accounts for six independent spin-one multiplicity flags in the eight-spin construction.
 
 ## A deterministic endpoint operation
 
