@@ -8,7 +8,7 @@ The educational anchor is John Preskill's Caltech [Quantum Computation lecture n
 | §7.2, *Criteria for Quantum Error Correction*, through Eq. (7.19) | The product of two error operators, compressed to the code, must be a scalar on the logical register. The environment may retain syndrome information. | M03–M05, M13–M15, M26–M28 |
 | §7.2, recovery around Eqs. (7.31)–(7.33) | Diagonalizing the scalar error Gram matrix gives orthogonal syndromes. An isometry then separates the recovered logical state from the discarded syndrome. | M15–M17, M25–M29 |
 | §7.3.3, *Error detection* | A projection can report leakage by recognizing the complement of the code. A recovery additionally returns a logical state on the leaked branch. | M02, M27 |
-| §7.4.1, *Fidelity bound*, through Eq. (7.58) | Project the joint output off the ideal logical state and square the residual norm. The same argument includes an untouched logical reference. | M10, M18–M20 |
+| §7.4.1, *Fidelity bound*, through Eq. (7.58) | Project the joint output off the ideal logical state and square the residual norm. The same argument includes an untouched logical reference. | M10, M18–M20, M28–M29 |
 
 ## Translate the objects
 
@@ -26,6 +26,14 @@ The [proof](../science/theorem.md) supplies the angular-momentum decomposition, 
 
 To connect the fidelity argument with the dynamics, write the joint output as a zeroth-order term, a first-order term, and a remainder. Recovery puts the first two along the ideal logical–reference ray. The integrated operator norm bounds the remaining amplitude at second order. Squaring that norm bounds entanglement infidelity at fourth order. The [numerical verification](../verification/README.md) exercises this reasoning with a static gradient and a shared bath with noncommuting terms.
 
+## From a few errors to a rate
+
+Return to §7.2 with every Pauli word of weight at most $`t`$ in the error list. Exact correction now tests products of weight at most $`2t`$. In [the elementary construction](../science/action-rate.md#exact-correction-inside-the-singlet), many compressed products must all be scalar. The bridge to §7.4.1 is the projection off the ideal logical–reference state. A single insertion can enlarge the support by only one site, while collective evolution preserves the nested error spaces. An exponential weight on those spaces controls the tail even at large total action.
+
+For the sharper bound, the collective sum of the single-site Z operators annihilates every singlet. The raw syndrome labels are therefore linearly dependent. Remove these dependencies before asking how close the syndrome map is to an isometry. The [polar decoder](../science/sharp.md#a-single-decoder-for-coherent-errors) permits a small error on that span and adds the tail at the amplitude level. Compare these claims using the [finite checks](../verification/README.md#extensive-action).
+
+The notes supply the recovery and fidelity ideas. The spin-resolved count, Gaussian norm estimate and path-bath reduction appear in the [rate proof](../science/sharp.md). In particular, the probability in the depolarizing comparison is an auxiliary parameter below the action density. The physical model does not assume random Pauli noise.
+
 ## Study independently
 
-Read §7.2 first if the error-product condition is unfamiliar. Work through M06–M14 to see how total spin makes the condition easier to evaluate. Compare the recovery and its converse in M15–M20, then use M21–M25 to reconstruct both six-spin encoders and the rank-three obstruction. In M26–M28 derive the all-site Gram criterion, the six-spin impossibility, and the eight-spin parity construction. The last two milestones compare endpoint costs, the different calibration contracts, and finite verification.
+Read §7.2 first if the error-product condition is unfamiliar. Work through M06–M14 to see how total spin makes the condition easier to evaluate. Compare the recovery and its converse in M15–M20, then use M21–M25 to reconstruct both six-spin encoders and the rank-three obstruction. In M26–M27 derive the all-site Gram criterion, the six-spin impossibility and the eight-spin parity construction. In M28–M30 compare the two decoders for growing registers, check the traveling packet and identify which external capacity result enters each conclusion.

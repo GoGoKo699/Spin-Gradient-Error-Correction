@@ -1,6 +1,6 @@
 # Spin-gradient memory through 30 milestones
 
-This map follows the proof of sharp storage dimensions and deterministic endpoint recovery. M01–M11 establish the prerequisites. M12–M30 develop the construction, converse, and comparisons. The [Preskill bridge](PRESKILL_BRIDGE.md) identifies the relevant sections of the single educational anchor. The [single-profile theorem](../science/theorem.md), [two-profile recovery](../science/two-profile-recovery.md), [arbitrary-local-field theorem](../science/arbitrary-local-fields.md), and [operational account](../science/operation-and-resources.md) give the full scientific statements.
+This map follows singlet memories from the smallest protected register to their asymptotic storage rate. M01–M11 establish the prerequisites. M12–M30 develop the construction, converse, and comparisons. The [Preskill bridge](PRESKILL_BRIDGE.md) identifies the relevant sections of the single educational anchor. The [single-profile theorem](../science/theorem.md), [two-profile recovery](../science/two-profile-recovery.md), [arbitrary-local-field theorem](../science/arbitrary-local-fields.md), [operational account](../science/operation-and-resources.md), [propagation bound](../science/action-rate.md) and [rate theorem](../science/sharp.md) give the full scientific statements.
 
 ## Background and preliminaries
 
@@ -156,32 +156,32 @@ This map follows the proof of sharp storage dimensions and deterministic endpoin
 **Target.** Construct the ramp qutrit by pairing eigenvalues across its double eigenspace. Then check the two-profile qubit and apply interlacing to the ramp, cross term, and their sum.\
 **Prerequisites.** M11, M15–M17, M21, M24. **Connection.** The same six-spin register supports three levels for the ramp and two when both histories must share a decoder. Compare the calibrated result with [profile mismatch and its action bound](../science/operation-and-resources.md#calibration-mismatch). [Ramp qutrit](../science/theorem.md#four-and-six-spins) · [Local-field qubit](../science/two-profile-recovery.md#an-exact-six-spin-qubit)
 
-### M26 All-site recovery without calibration
+### M26 Independent fields and the six-spin obstruction
 
-**Question.** When can a single decoder handle completely unknown local vector fields?  
-**Target.** Apply the perturbative Stinespring converse to each static site field with the same decoder. Use spin symmetry to reduce the full error products to the scalar site Gram matrix and count its positive modes.  
-**Prerequisites.** M05, M12–M20, M25. **Connection.** Positive Gram modes are independent spin-one multiplicity flags, while null modes annihilate the code. [Arbitrary-local-field criterion](../science/arbitrary-local-fields.md#model-and-exact-recovery-criterion)
+**Question.** Can a single decoder correct all site fields by using fewer syndromes than sites?\
+**Target.** Apply the static converse to each site. Reduce the pair products to a scalar Gram matrix. Count its positive modes against the spin-one multiplicity. For a nonconstant null mode, use commutators and Vandermonde inversion to force singlet clusters. Exclude a qubit on each nontrivial even partition of six.\
+**Prerequisites.** M05–M07, M12–M20, M24–M25. **Connection.** A smaller syndrome rank also constrains the encoding space. [All-site criterion](../science/arbitrary-local-fields.md#model-and-exact-recovery-criterion) · [Converse](../science/arbitrary-local-fields.md#why-fewer-than-eight-spins-cannot-work)
 
-### M27 The six-spin impossibility
+### M27 Eight spins and a parity constraint
 
-**Question.** Can an extra null mode evade the dimension count?  
-**Target.** Compare the product of logical dimension and Gram rank to the spin-one multiplicity. Use commutators to generate higher powers of a nonconstant null profile, then apply Vandermonde inversion to its equal-valued clusters. Analyze the even partitions of six.  
-**Prerequisites.** M06–M07, M24, M26. **Connection.** A degenerate syndrome forces a smaller product-singlet space; the four-spin pair susceptibility excludes its last potential qubit. [Converse](../science/arbitrary-local-fields.md#why-fewer-than-eight-spins-cannot-work)
+**Question.** How can two four-spin singlet blocks store a qubit while hiding their logical Y labels from all pair products?\
+**Target.** Evaluate real-symmetric pair susceptibilities in the logical Y basis. Use even parity to eliminate cross terms and a pair exchange to prove optimality in this architecture. Count six spin-one flags and compare the required discard space with passive and postselected storage.\
+**Prerequisites.** M02, M11, M16–M19, M21, M26. **Connection.** The eight-spin minimum is global. The many-block dimension bound is specific to a product of singlet blocks. [Parity code](../science/arbitrary-local-fields.md#an-exact-encoder-at-eight-spins) · [Operations](../science/operation-and-resources.md)
 
-### M28 The parity code and its architectural limit
+### M28 Extensive action and Pauli weight
 
-**Question.** How can two four-spin blocks store a qubit without exposing which logical Y eigenstate each block occupies?  
-**Target.** Establish that real-symmetric two-spin susceptibilities have equal diagonal entries in the logical Y basis, while orthogonality of the other block eliminates logical cross terms. Generalize to even parity in many blocks and use one pair exchange to prove the block architecture's upper bound.  
-**Prerequisites.** M05, M11, M21, M26–M27. **Connection.** The parity code achieves the eight-spin minimum and the optimal product-block dimension, not necessarily the unrestricted global optimum. [Encoder](../science/arbitrary-local-fields.md#an-exact-encoder-at-eight-spins) · [Block law](../science/arbitrary-local-fields.md#an-exact-block-architecture-dimension-law)
+**Question.** What replaces the quartic fidelity estimate when total action grows linearly with register size?\
+**Target.** Construct the nested Pauli spans of a reference-entangled singlet, check that a collective background preserves them, and derive the exponentially weighted tail bound. Combine the exact code from simultaneous compression with the static Pauli average to recover the order of the rate loss.\
+**Prerequisites.** M04–M10, M18–M19, M26–M27. **Connection.** A decoder correcting many insertions needs only the error span. The actual history remains unknown. [Action per spin](../science/action-rate.md) · [Propagation checks](../verification/README.md#extensive-action)
 
-### M29 Compare recovery resources and passive protection
+### M29 Packing the restricted errors
 
-**Question.** What do the endpoint decoders require relative to passive storage?  
-**Target.** Count spin-one flags for the one-, two- and all-site models; compare the eight-spin encoder's six flags with available discarded-spin multiplicities. Match the logical rank and field model when comparing passive infidelity, recorded leakage, energetic suppression and deterministic recovery.  
-**Prerequisites.** M02, M16–M19, M25–M28. **Connection.** Fixed recovery and all-trial accounting distinguish full correction from postselected storage. The exchange-only workspace statement does not price pulses or storage-time control. [Operations](../science/operation-and-resources.md) · [All-site resources](../science/arbitrary-local-fields.md#endpoint-resources-and-interpretation)
+**Question.** Why would the full list of Pauli words fail as an independent set of syndrome labels for a singlet?\
+**Target.** Exhibit the collective null direction. Orthonormalize maps restricted to the singlet, bound their total output in each spin sector, then compare the two block arrangements in the Gaussian norm estimate. Derive a fixed polar decoder and bound its worst-case failure amplitude.\
+**Prerequisites.** M05, M07, M10, M15–M17, M28. **Connection.** Approximate orthogonality for arbitrary superpositions controls histories with a common bath. [Restricted span](../science/sharp.md#a-single-decoder-for-coherent-errors) · [Matrix estimate](../science/sharp.md#gaussian-encoding-and-the-two-block-orders)
 
-### M30 Independent finite tests and complete memory
+### M30 A bath that writes errors
 
-**Question.** Which assumptions and evidence support each dimension and fidelity conclusion?  
-**Target.** Rebuild the singlet basis, verify both calibrated encoders and the all-site Gram matrix, and use a shared-bath history to test quartic scaling of the deterministic decoder. Reconstruct the six-spin no-go and the eight-spin construction analytically.  
-**Prerequisites.** M19–M29. **Connection.** The finite checks corroborate the encoders and dynamics; the analytic proof establishes the uniform guarantee and minimal register size. [Verification](../verification/README.md) · [All-site proof](../science/arbitrary-local-fields.md)
+**Question.** How can a memory for coherent Hamiltonian histories also transmit through an independent depolarizing channel?\
+**Target.** Remove the path edge labels by prefix products, compute the norm of the charged subpath, and bound packet dispersion. Truncate a random Pauli word below the budget with slack. Separate the two-term rate loss from the interval equality that assumes Mao and Fang’s preprint.\
+**Prerequisites.** M09–M10, M20, M28–M29. **Connection.** The same decoder must work for every light word. The available bath and the cost assigned to the full interaction determine the converse. [Path construction](../science/sharp.md#a-shared-bath-can-carry-a-pauli-word) · [Resource accounting](../science/operation-and-resources.md#resources-for-growing-registers) · [Finite verification](../verification/README.md)

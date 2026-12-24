@@ -1,9 +1,11 @@
 # Spin Gradient Error Correction
 
-> Exact logical dimensions for deterministic spin-gradient recovery in a singlet, including an exact eight-spin minimum without spatial calibration and a scalable parity code.
+> Singlet memory at fixed action per spin, deterministic endpoint recovery, calibrated dimensions and the eight-spin minimum without calibration.
 
 ## Science
 
+- [Storage rate](science/action-rate.md) defines the all-history action budget, support propagation and elementary lower and upper bounds.
+- [Sharp bounds](science/sharp.md) derives the two leading terms, restricted Gaussian encoding, polar decoder and path-bath channel converse. The exact interval depends on Mao and Fang v2, Corollary 1.3.
 - [Project overview](README.md): question, main result, and reading routes.
 - [Arbitrary local fields](science/arbitrary-local-fields.md): same fixed-recovery Gram criterion for every site, sharp eight-spin minimum, even-parity four-spin block encoder, optimal block dimension and exchange-only endpoint.
 - [Main theorem](science/theorem.md): model, Wigner–Eckart reduction, converse, generic simple spectrum, and exact small-register examples.
@@ -16,6 +18,8 @@
 
 - [Educational anchor](learning/PRESKILL_BRIDGE.md): Preskill, Chapter 7.
 - [Project milestones](learning/MILESTONES.md): a 30-step path from model to results.
-- [Validation](verification/README.md): commands, exact spectra and Gram matrices, parity-code checks and finite simulations.
+- [Validation](verification/README.md): commands, exact spectra and Gram matrices, parity-code checks, propagation, restricted packing and packet simulations.
 
 Keep the singlet restriction, fixed endpoint recovery, bounded Hamiltonian gradient model, and worst-case reference-entangled fidelity convention together. Calibrated theorems supply spatial profiles up to additive constants; the all-site theorem supplies no spatial calibration. The vector history and bath coefficients are unknown. The product-block dimension is exact only for that architecture, while the eight-spin minimum covers unrestricted singlet encodings.
+
+For rate questions keep the order of limits explicit. First take even register size to infinity at fixed action density, then take that density to zero. The rate criterion permits approximate correction. The elementary loss order, sharper asymptotic expansion and conditional interval equality have different proof dependencies. No efficient compilation or unrestricted optimal finite-size dimension follows from the asymptotic rate.
